@@ -1,0 +1,55 @@
+# =========================
+# Sistema / SO
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDEs
+# =========================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache/
+
+# =========================
+# Backend - Java / Maven
+# =========================
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+
+# logs
+*.log
+
+# build outputs
+build/
+out/
+
+# =========================
+# Frontend - Node / Vue
+# =========================
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# =========================
+# Archivos sensibles
+# =========================
+.env
+.env.*
+*.pem
+*.key
+
+# =========================
+# Otros
+# =========================
+coverage/
