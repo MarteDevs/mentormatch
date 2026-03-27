@@ -1,6 +1,6 @@
 package com.mentormatch.backend.service.imple;
 
-import com.mentormatch.backend.entity.Mentores_Profiles;
+import com.mentormatch.backend.entity.MentorProfile;
 import com.mentormatch.backend.repository.MentorProfileRepository;
 import com.mentormatch.backend.service.MentorService;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ public class MentorServiceImpl implements MentorService {
     private final MentorProfileRepository mentorProfileRepository;
 
     @Override
-    public List<Mentores_Profiles> findAll(String specialty) {
+    public List<MentorProfile> findAll(String specialty) {
         if(specialty != null && !specialty.isEmpty()){
             return mentorProfileRepository.findBySpecialtyContainingIgnoreCase(specialty);
         }

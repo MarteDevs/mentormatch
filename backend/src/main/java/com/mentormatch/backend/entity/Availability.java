@@ -8,39 +8,37 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Mentores_Profiles {
+public class Availability {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Relación con la tabla User (user_id FK)
-    @OneToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "ID", nullable = false)
-    private User user;
+    // Relación con el perfil del mentor
+    @ManyToOne
+    @JoinColumn(name = "mentor_profile_id", nullable = false)
+    private MentorProfile mentorProfile;
 
-    @Column(length = 255)
-    private String specialty;
+    @Column(name = "available_date", nullable = false)
+    private LocalDate availableDate;
 
-    @Column(columnDefinition = "TEXT")
-    private String bio;
+    @Column(name = "start_time", nullable = false)
+    private LocalTime startTime;
 
-    @Column(name = "experience_years")
-    private Integer experienceYears;
+    @Column(name = "end_time", nullable = false)
+    private LocalTime endTime;
 
-    @Column(name = "photo_url")
-    private String photoUrl;
-
-    @Column(name = "average_rating", precision = 3, scale = 2)
-    private BigDecimal averageRating;
+    @Column(name = "is_booked", nullable = false)
+    private boolean isBooked = false;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -49,6 +47,5 @@ public class Mentores_Profiles {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
-
 
 }

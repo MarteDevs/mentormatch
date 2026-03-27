@@ -8,6 +8,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -15,23 +16,31 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Reviews {
-
+public class MentorProfile {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Relación con la sesión que se está calificando
+    // Relación con la tabla User (user_id FK)
     @OneToOne
-    @JoinColumn(name = "session_id", nullable = false, unique = true)
-    private Session session;
+    @JoinColumn(name = "user_id", referencedColumnName = "ID", nullable = false)
+    private User user;
 
-    @Column(nullable = false)
-    private Integer rating; // Del 1 al 5, por ejemplo
+    @Column(length = 255)
+    private String specialty;
 
     @Column(columnDefinition = "TEXT")
-    private String comment;
+    private String bio;
+
+    @Column(name = "experience_years")
+    private Integer experienceYears;
+
+    @Column(name = "photo_url")
+    private String photoUrl;
+
+    @Column(name = "average_rating", precision = 3, scale = 2)
+    private BigDecimal averageRating;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -40,4 +49,6 @@ public class Reviews {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+
 }

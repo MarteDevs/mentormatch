@@ -1,6 +1,6 @@
 package com.mentormatch.backend.controller;
 
-import com.mentormatch.backend.entity.Mentores_Profiles;
+import com.mentormatch.backend.entity.MentorProfile;
 import com.mentormatch.backend.service.MentorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,7 @@ public class MentorController {
     private final MentorService mentorService;
 
     @GetMapping
-    public ResponseEntity<List<Mentores_Profiles>> getAllMentors(
+    public ResponseEntity<List<MentorProfile>> getAllMentors(
             @RequestParam(required = false) String specialty){
         return ResponseEntity.ok(mentorService.findAll(specialty));
     }

@@ -8,37 +8,30 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Availabilities {
+public class Review {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Relación con el perfil del mentor
-    @ManyToOne
-    @JoinColumn(name = "mentor_profile_id", nullable = false)
-    private Mentores_Profiles mentorProfile;
+    // Relación con la sesión que se está calificando
+    @OneToOne
+    @JoinColumn(name = "session_id", nullable = false, unique = true)
+    private Session session;
 
-    @Column(name = "available_date", nullable = false)
-    private LocalDate availableDate;
+    @Column(nullable = false)
+    private Integer rating; // Del 1 al 5, por ejemplo
 
-    @Column(name = "start_time", nullable = false)
-    private LocalTime startTime;
-
-    @Column(name = "end_time", nullable = false)
-    private LocalTime endTime;
-
-    @Column(name = "is_booked", nullable = false)
-    private boolean isBooked = false;
+    @Column(columnDefinition = "TEXT")
+    private String comment;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -47,5 +40,4 @@ public class Availabilities {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
-
 }

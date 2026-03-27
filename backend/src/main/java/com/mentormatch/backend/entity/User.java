@@ -20,16 +20,16 @@ public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long ID;
+    private Long id;
 
     @Column(nullable = false)
-    private String Name;
+    private String name;
 
     @Column(nullable = false, unique = true)
-    private String Email;
+    private String email;
 
     @Column(nullable = false)
-    private String Password;
+    private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "ENUM('STUDENT', 'MENTOR', 'ADMIN')")
@@ -48,11 +48,11 @@ public class User implements UserDetails {
 
     @Override
     public String getUsername() {
-        return Email;
+        return email;
     }
     @Override
     public String getPassword() {
-        return Password;
+        return password;
     }
 
     @Override

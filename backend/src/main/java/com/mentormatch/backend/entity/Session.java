@@ -34,7 +34,7 @@ public class Session {
     // Relación con la disponibilidad específica
     @ManyToOne
     @JoinColumn(name = "availability_id", nullable = false)
-    private Availabilities availabilities;
+    private Availability availability;
 
     @Column(name = "session_start", nullable = false)
     private LocalDateTime sessionStart;
