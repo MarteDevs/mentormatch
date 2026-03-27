@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.boot.availability.AvailabilityState;
 
 import java.time.LocalDateTime;
 
@@ -32,10 +31,10 @@ public class Session {
     @JoinColumn(name = "student_id", nullable = false)
     private User student;
 
-    // Relación con la disponibilidad específica (deberás crear esta entidad luego)
+    // Relación con la disponibilidad específica
     @ManyToOne
     @JoinColumn(name = "availability_id", nullable = false)
-    private AvailabilityState availability;
+    private Availabilities availabilities;
 
     @Column(name = "session_start", nullable = false)
     private LocalDateTime sessionStart;

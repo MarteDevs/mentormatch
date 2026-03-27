@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -16,13 +17,17 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY = "K584alre79jjeysIYs87le3455897dsaeht";
+    @Value("${jwt.secret:K584alre79jjeysIYs87le3455897dsaeht}")
+    private String SECRET_KEY;
+    
+    @Value("${jwt.expiration:24}")
+    private int EXPIRATION_HOURS;
 
     public String generarToken(UserDetails userDetails){
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                .expiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * EXPIRATION_HOURS))
                 .signWith(getSignInKey())
                 .compact();
     }
