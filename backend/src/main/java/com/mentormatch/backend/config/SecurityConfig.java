@@ -1,4 +1,4 @@
-package com.mentormatch.Confg;
+package com.mentormatch.backend.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;

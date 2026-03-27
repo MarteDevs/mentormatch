@@ -1,4 +1,4 @@
-package com.mentormatch.DTOs;
+package com.mentormatch.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,6 +1,6 @@
-package com.mentormatch.Services;
+package com.mentormatch.backend.service;
 
-import com.mentormatch.DTOs.*;
+import com.mentormatch.backend.dto.*;
 
 public interface AuthService {
 

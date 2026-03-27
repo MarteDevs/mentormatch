@@ -1,6 +1,5 @@
-package com.mentormatch.Confg;
-
-import com.mentormatch.Services.imple.JwtService;
+package com.mentormatch.backend.config;
+import com.mentormatch.backend.service.imple.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

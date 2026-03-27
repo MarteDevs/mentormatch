@@ -1,4 +1,4 @@
-package com.mentormatch.Entity;
+package com.mentormatch.backend.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

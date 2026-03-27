@@ -1,8 +1,8 @@
-package com.mentormatch.Services.imple;
+package com.mentormatch.backend.service.imple;
 
-import com.mentormatch.Entity.Mentores_Profiles;
-import com.mentormatch.Repository.MentorProfileRepository;
-import com.mentormatch.Services.MentorService;
+import com.mentormatch.backend.entity.Mentores_Profiles;
+import com.mentormatch.backend.repository.MentorProfileRepository;
+import com.mentormatch.backend.service.MentorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,7 +1,7 @@
-package com.mentormatch.Controller;
+package com.mentormatch.backend.controller;
 
-import com.mentormatch.Entity.Mentores_Profiles;
-import com.mentormatch.Services.MentorService;
+import com.mentormatch.backend.entity.Mentores_Profiles;
+import com.mentormatch.backend.service.MentorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

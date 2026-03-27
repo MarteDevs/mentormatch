@@ -1,6 +1,7 @@
-package com.mentormatch.Repository;
+package com.mentormatch.backend.repository;
 
-import com.mentormatch.Entity.Mentores_Profiles;
+
+import com.mentormatch.backend.entity.Mentores_Profiles;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,6 +1,6 @@
-package com.mentormatch.Services;
+package com.mentormatch.backend.service;
 
-import com.mentormatch.Entity.Mentores_Profiles;
+import com.mentormatch.backend.entity.Mentores_Profiles;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
-package com.mentormatch.Confg;
+package com.mentormatch.backend.config;
 
-import com.mentormatch.Repository.UserRepository;
+import com.mentormatch.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

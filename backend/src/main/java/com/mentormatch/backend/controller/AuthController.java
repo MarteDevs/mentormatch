@@ -1,10 +1,10 @@
-package com.mentormatch.Controller;
+package com.mentormatch.backend.controller;
 
-import com.mentormatch.DTOs.AuthResponseDTO;
-import com.mentormatch.DTOs.LoginRequestDTO;
-import com.mentormatch.DTOs.RegisterRequestDTO;
-import com.mentormatch.DTOs.UserResponseDTO;
-import com.mentormatch.Services.AuthService;
+import com.mentormatch.backend.dto.AuthResponseDTO;
+import com.mentormatch.backend.dto.LoginRequestDTO;
+import com.mentormatch.backend.dto.RegisterRequestDTO;
+import com.mentormatch.backend.dto.UserResponseDTO;
+import com.mentormatch.backend.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

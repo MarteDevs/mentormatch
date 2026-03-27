@@ -1,12 +1,12 @@
-package com.mentormatch.Services.imple;
+package com.mentormatch.backend.service.imple;
 
-import com.mentormatch.DTOs.AuthResponseDTO;
-import com.mentormatch.DTOs.LoginRequestDTO;
-import com.mentormatch.DTOs.RegisterRequestDTO;
-import com.mentormatch.DTOs.UserResponseDTO;
-import com.mentormatch.Entity.User;
-import com.mentormatch.Repository.UserRepository;
-import com.mentormatch.Services.AuthService;
+import com.mentormatch.backend.dto.AuthResponseDTO;
+import com.mentormatch.backend.dto.LoginRequestDTO;
+import com.mentormatch.backend.dto.RegisterRequestDTO;
+import com.mentormatch.backend.dto.UserResponseDTO;
+import com.mentormatch.backend.entity.User;
+import com.mentormatch.backend.repository.UserRepository;
+import com.mentormatch.backend.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
