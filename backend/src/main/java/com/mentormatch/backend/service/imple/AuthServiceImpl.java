@@ -7,6 +7,9 @@ import com.mentormatch.backend.dto.UserResponseDTO;
 import com.mentormatch.backend.entity.User;
 import com.mentormatch.backend.repository.UserRepository;
 import com.mentormatch.backend.service.AuthService;
+
+import java.time.LocalDateTime;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,6 +34,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponseDTO register(RegisterRequestDTO request) {
         User user = new User();
+        user.setCreatedAt(LocalDateTime.now());
         user.setName(request.getName());
         user.setEmail(request.getEmail());
 
@@ -48,18 +52,22 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO login(LoginRequestDTO request) {
-
+    	System.out.println("ANTES DE AUTH");
+    	System.out.println(request.getEmail());
+		System.out.println(request.getPassword());
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
+                		
                         request.getEmail(),
                         request.getPassword()
                 )
         );
+        System.out.println("DESPUÉS DE AUTH");
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado post-autenticación"));
 
         String jwtToken = jwtService.generarToken(user);
-
+System.out.println(jwtToken);
         return AuthResponseDTO.builder()
                 .token(jwtToken)
                 .build();

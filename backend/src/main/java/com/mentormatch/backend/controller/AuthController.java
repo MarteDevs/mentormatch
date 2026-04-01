@@ -5,7 +5,11 @@ import com.mentormatch.backend.dto.LoginRequestDTO;
 import com.mentormatch.backend.dto.RegisterRequestDTO;
 import com.mentormatch.backend.dto.UserResponseDTO;
 import com.mentormatch.backend.service.AuthService;
+
+
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,6 +30,8 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDTO> login(@RequestBody LoginRequestDTO request) {
+    	System.out.println("Ingresaste al metodo de login papu");
+
         return ResponseEntity.ok(authService.login(request));
     }
 

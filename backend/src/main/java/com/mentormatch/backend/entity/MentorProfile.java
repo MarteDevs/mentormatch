@@ -38,6 +38,9 @@ public class MentorProfile {
 
     @Column(name = "photo_url")
     private String photoUrl;
+    
+    @Column(name = "public_id")
+    private String publicId;
 
     @Column(name = "average_rating", precision = 3, scale = 2)
     private BigDecimal averageRating;

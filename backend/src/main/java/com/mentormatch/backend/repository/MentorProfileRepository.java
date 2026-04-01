@@ -11,5 +11,7 @@ import java.util.List;
 public interface MentorProfileRepository extends JpaRepository<MentorProfile, Long> {
 
     List<MentorProfile> findBySpecialtyContainingIgnoreCase(String specialty);
+    
+    
 
 }

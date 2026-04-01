@@ -17,7 +17,7 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    @Value("${jwt.secret:K584alre79jjeysIYs87le3455897dsaeht}")
+    @Value("${jwt.secret:67hYIrQkdWVcdhQGmPL0ntyvTpjxyBS6N3ETgq2zmFc=}")
     private String SECRET_KEY;
     
     @Value("${jwt.expiration:24}")
