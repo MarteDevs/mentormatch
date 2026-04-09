@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mentormatch.backend.dto.MentorProfileDTO;
 import com.mentormatch.backend.dto.MentorSaveDTO;
 import com.mentormatch.backend.dto.MentorUserDTO;
+import com.mentormatch.backend.dto.MentorUserGetResponseDTO;
+import com.mentormatch.backend.dto.UserDTO;
 import com.mentormatch.backend.entity.MentorProfile;
 import com.mentormatch.backend.service.MentorService;
 import com.mentormatch.backend.service.UserService;
@@ -38,6 +40,20 @@ public class MentorController {
             @RequestParam(required = false) String specialty){
     	System.out.println("Ingresaste al metodo de obtener mentores papu");
         return ResponseEntity.ok(mentorService.findAll(specialty));
+    }
+    
+    @GetMapping("/getMentorByUser/{email}")
+    public ResponseEntity<MentorUserGetResponseDTO> buscarMentor(@PathVariable String email){
+    	UserDTO user = userService.findByEmail(email);
+    	MentorProfileDTO mentor = mentorService.findByIdUser(user.getId());
+    	
+    	MentorUserGetResponseDTO response = new MentorUserGetResponseDTO();
+    	
+    	response.setMentor(mentor);
+    	response.setUser(user);
+    	
+    	return ResponseEntity.ok(response);
+    	
     }
     
     @PostMapping(value = "/updateMentor/{id}", consumes = "multipart/form-data")

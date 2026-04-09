@@ -1,6 +1,6 @@
 package com.mentormatch.backend.dto;
 
-import java.math.BigDecimal;
+
 
 public class MentorSaveDTO {
 	    private String specialty;
@@ -9,7 +9,7 @@ public class MentorSaveDTO {
 
 	    private Integer experienceYears;
 
-	    private BigDecimal averageRating;
+	    
 	     
 	    private Long idUser;
 
@@ -17,13 +17,12 @@ public class MentorSaveDTO {
 			super();
 		}
 
-		public MentorSaveDTO(String specialty, String bio, Integer experienceYears, BigDecimal averageRating,
+		public MentorSaveDTO(String specialty, String bio, Integer experienceYears,
 				Long idUser) {
 			super();
 			this.specialty = specialty;
 			this.bio = bio;
 			this.experienceYears = experienceYears;
-			this.averageRating = averageRating;
 			this.idUser = idUser;
 		}
 
@@ -51,13 +50,7 @@ public class MentorSaveDTO {
 			this.experienceYears = experienceYears;
 		}
 
-		public BigDecimal getAverageRating() {
-			return averageRating;
-		}
 
-		public void setAverageRating(BigDecimal averageRating) {
-			this.averageRating = averageRating;
-		}
 
 		public Long getIdUser() {
 			return idUser;

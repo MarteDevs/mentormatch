@@ -12,6 +12,6 @@ public interface MentorProfileRepository extends JpaRepository<MentorProfile, Lo
 
     List<MentorProfile> findBySpecialtyContainingIgnoreCase(String specialty);
     
-    
+    MentorProfile findByUserId(Long id);
 
 }

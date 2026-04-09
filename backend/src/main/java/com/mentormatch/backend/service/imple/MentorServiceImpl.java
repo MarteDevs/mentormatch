@@ -5,6 +5,7 @@ import com.cloudinary.utils.ObjectUtils;
 import com.mentormatch.backend.controller.MentorExcepcionHandlerController;
 import com.mentormatch.backend.dto.MentorProfileDTO;
 import com.mentormatch.backend.dto.MentorSaveDTO;
+import com.mentormatch.backend.dto.MentorUpdateDTO;
 import com.mentormatch.backend.entity.MentorProfile;
 import com.mentormatch.backend.entity.User;
 import com.mentormatch.backend.excepcion.MentorGlobalExcepcion;
@@ -103,7 +104,6 @@ public class MentorServiceImpl implements MentorService {
 			
 			mentorEntity.setExperienceYears(mentorDto.getExperienceYears());
 			mentorEntity.setBio(mentorDto.getBio());
-			mentorEntity.setAverageRating(mentorDto.getAverageRating());
 			mentorEntity.setSpecialty(mentorDto.getSpecialty());
 			mentorEntity.setCreatedAt(LocalDateTime.now());
 			mentorEntity.setPhotoUrl(datosImg !=null? datosImg.get("urlImagen") : null);
@@ -123,7 +123,7 @@ public class MentorServiceImpl implements MentorService {
 	}
 
 	@Override
-	public void updateMentor(Long idMentor, MentorProfileDTO mentorUpdate, MultipartFile file) {
+	public void updateMentor(Long idMentor, MentorUpdateDTO mentorUpdate, MultipartFile file) {
 		MentorProfile mentorEntity = mentorProfileRepository.findById(idMentor)
 				                     .orElseThrow(() -> new MentorGlobalExcepcion("Mentor no encontrado"));
 		
@@ -141,7 +141,7 @@ public class MentorServiceImpl implements MentorService {
 			}
 		}
 		
-		mentorEntity.setAverageRating(mentorUpdate.getAverageRating());
+		
 		mentorEntity.setExperienceYears(mentorUpdate.getExperienceYears());
 		mentorEntity.setSpecialty(mentorUpdate.getSpecialty());
 		mentorEntity.setBio(mentorUpdate.getBio());
@@ -156,6 +156,31 @@ public class MentorServiceImpl implements MentorService {
 		
 	}
 
+	@Override
+	public MentorProfileDTO findByIdUser(Long idUser) {
+		 
+		MentorProfileDTO mentorDto = new MentorProfileDTO();
+		try {
+			MentorProfile mentor = mentorProfileRepository.findByUserId(idUser);
+		
+			mentorDto.setFotoUrl(mentor.getPhotoUrl());
+			mentorDto.setAverageRating(mentor.getAverageRating());
+			mentorDto.setBio(mentor.getBio());
+			mentorDto.setExperienceYears(mentor.getExperienceYears());
+			mentorDto.setSpecialty(mentor.getSpecialty());
+			
+		}catch (Exception e) {
+			throw new MentorGlobalExcepcion("Uy, ocurrio un error!!." + "\n"
+		                                    + "mentor no encontrado. Intente nuevamente");
+			                                
+		}
+		
+		
+		
+		return mentorDto;
+		   
+	    
 
+	}
 	
 }

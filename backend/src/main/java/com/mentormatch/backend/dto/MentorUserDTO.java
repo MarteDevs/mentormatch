@@ -5,10 +5,10 @@ import lombok.Data;
 @Data
 public class MentorUserDTO {
 	
- private MentorProfileDTO mentorProfileDto;
+ private MentorUpdateDTO mentorProfileDto;
  private UserDTO userDto;
  
- public MentorUserDTO(MentorProfileDTO mentorProfileDto, UserDTO userDto) {
+ public MentorUserDTO(MentorUpdateDTO mentorProfileDto, UserDTO userDto) {
 	super();
 	this.mentorProfileDto = mentorProfileDto;
 	this.userDto = userDto;
